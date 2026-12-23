@@ -1,8 +1,1 @@
-schema=1
-approvals_required=2
-[owners]
-ci="team"
-revert="team"
-recovery="team"
-[roles.team]
-members=[{id=1,login="one"},{id=2,login="two"}]
+unreadable = [
