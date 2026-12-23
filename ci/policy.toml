@@ -1,0 +1,20 @@
+schema = 1
+protected_test_accounts=['isolated-probe']
+[workers.default]
+uid = 501
+gid = 20
+supplementary_groups = []
+umask = 63
+capability_allowlists = {}
+
+[[trusted_steps]]
+issuer='https://token.actions.githubusercontent.com'
+workflow='.github/workflows/cie-live-rotate.yml'
+workflow_digest="1694f194fe2d6e55c74990511b229b2f0bc1895080b1ca0b034a87508644f287"
+job='rotate'
+refs=['refs/heads/cie-live-8e2eb997796d2017-rotate']
+tiers=['main']
+operations=['rotate']
+credentials=['isolated-generation']
+permissions=['id-token:write']
+protected_accounts=['isolated-probe']

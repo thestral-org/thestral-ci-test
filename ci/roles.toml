@@ -1,0 +1,6 @@
+schema = 1
+approvals_required = 1
+[owners]
+ci = "team"
+[roles.team]
+members = [{ id = 1, login = "owner" }]

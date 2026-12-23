@@ -1,0 +1,6 @@
+schema = 1
+engine = "0.1.0"
+profiles = []
+default_branch = 'cie-live-8e2eb997796d2017-rotate'
+protected_branches = ['cie-live-8e2eb997796d2017-rotate']
+release_evidence = "provider"
