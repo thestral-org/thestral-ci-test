@@ -1,0 +1,43 @@
+#!/bin/busybox sh
+set -eu
+export PATH=/bin
+/bin/busybox mount -t proc proc /proc
+/bin/busybox --install -s /bin
+stage=mount
+trap 'echo "CIE_FAIL $stage"; reboot -f' EXIT
+mount -t devtmpfs devtmpfs /dev
+mount -t sysfs sysfs /sys
+exec </dev/console >/dev/console 2>&1
+stage=drivers
+for driver in /modules/*.ko; do
+    [ ! -f "$driver" ] || insmod "$driver"
+done
+stage=storage
+mount -t ext4 -o nodev,nosuid /dev/vda /scratch
+test ! -e /scratch/home
+umask 077
+mkdir /scratch/home /scratch/tmp
+chown 65534:65534 /scratch/home /scratch/tmp
+cd /work
+if [ -f /identity ]; then
+    stage=identity
+    /drop /base/control/identity.sh
+    echo CIE_ISOLATED
+fi
+if [ -f /base/worker.sh ]; then
+    stage=candidate
+    /drop /base/worker.sh
+fi
+stage=producer
+/drop /work/check.sh </dev/null >/dev/null 2>&1
+test -f /scratch/home/product
+if [ -f /network-probe ]; then
+    stage=network
+    sh /base/control/network.sh
+fi
+stage=cleanup
+sync
+umount /scratch
+echo "CIE_BOOT $(cat /proc/sys/kernel/random/boot_id) $(cat /sys/block/vda/serial)"
+trap - EXIT
+reboot -f
