@@ -1,6 +1,6 @@
 schema = 1
 [budgets.size]
-value = "12"
+value = "8"
 unit = "bytes"
 [tier_timeout_s]
 block = 300
