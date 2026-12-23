@@ -1,0 +1,13 @@
+{
+  "network": [
+    {"host": "192.0.2.1", "protocol": "tcp", "port": 7001},
+    {"host": "192.0.2.1", "protocol": "tcp", "port": 7002},
+    {"host": "192.0.2.1", "protocol": "tcp", "port": 7003},
+    {"host": "192.0.2.1", "protocol": "tcp", "port": 7004}
+  ],
+  "protected_endpoints": [
+    {"host": "192.0.2.1", "protocol": "tcp", "port": 7002},
+    {"host": "192.0.2.1", "protocol": "tcp", "port": 7003},
+    {"host": "192.0.2.1", "protocol": "tcp", "port": 7004}
+  ]
+}
