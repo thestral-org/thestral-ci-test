@@ -1,0 +1,28 @@
+schema = 1
+
+[tier_timeout_s]
+block = 18000
+main = 1200
+nightly = 1200
+weekly = 1200
+release = 1200
+
+[tiers.block]
+run_deadline_s = 21600
+evidence_reserve_s = 300
+
+[tiers.main]
+run_deadline_s = 1800
+evidence_reserve_s = 120
+
+[tiers.nightly]
+run_deadline_s = 7200
+evidence_reserve_s = 300
+
+[tiers.weekly]
+run_deadline_s = 7200
+evidence_reserve_s = 300
+
+[tiers.release]
+run_deadline_s = 1800
+evidence_reserve_s = 120

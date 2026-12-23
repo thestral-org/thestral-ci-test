@@ -1,0 +1,9 @@
+schema=1
+mandatory_checks=['engine/bootstrap']
+pipeline_script_globs=['scripts/**', 'ci/**', '.github/workflows/**']
+[workers.default]
+uid=65534
+gid=65534
+supplementary_groups=[]
+umask=63
+capability_allowlists={}

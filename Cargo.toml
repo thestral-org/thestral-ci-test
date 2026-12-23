@@ -1,0 +1,11 @@
+[package]
+name = "cie-exec"
+version = "0.1.0"
+edition = "2024"
+[[bin]]
+name = "cie-worker"
+path = "src/main.rs"
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
