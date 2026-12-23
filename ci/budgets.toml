@@ -1,0 +1,25 @@
+schema = 1
+[budgets.size]
+value = "12"
+unit = "kB"
+[tier_timeout_s]
+block = 300
+main = 300
+nightly = 300
+weekly = 300
+release = 300
+[tiers.block]
+run_deadline_s = 31
+evidence_reserve_s = 15
+[tiers.main]
+run_deadline_s = 31
+evidence_reserve_s = 15
+[tiers.nightly]
+run_deadline_s = 31
+evidence_reserve_s = 15
+[tiers.weekly]
+run_deadline_s = 31
+evidence_reserve_s = 15
+[tiers.release]
+run_deadline_s = 31
+evidence_reserve_s = 15
