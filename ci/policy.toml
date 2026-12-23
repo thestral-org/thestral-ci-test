@@ -1,0 +1,8 @@
+schema = 1
+mandatory_checks = []
+[workers.default]
+uid = 501
+gid = 20
+supplementary_groups = []
+umask = 63
+capability_allowlists = {}
